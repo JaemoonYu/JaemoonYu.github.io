@@ -165,6 +165,29 @@ img { max-width: 100%; }
 .links button.play-film:hover { filter: brightness(1.08); }
 .links { align-items: center; }
 .frame.shot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--matte); }
+
+/* inquiry form */
+.inquiry { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 24px; }
+.inq-head h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; }
+.inq-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.inq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field .label { letter-spacing: .04em; font-size: 12px; }
+.field.wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 15px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; }
+.field textarea { resize: vertical; min-height: 140px; line-height: 1.6; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .7; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+.field.invalid input, .field.invalid textarea { border-color: #c9624f; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.inq-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+button.send { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; color: var(--bg); background: var(--accent); border: 0; border-radius: 2px; padding: 11px 22px; cursor: pointer; }
+button.send:hover { filter: brightness(1.08); }
+button.send[disabled] { opacity: .6; cursor: default; }
+.inq-status { margin: 0; font-size: 14px; color: var(--muted); }
+.inq-status.ok { color: var(--accent); }
+.inq-status.err { color: #e07a66; }
+@media (max-width: 760px) { .inq-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -328,6 +351,41 @@ img { max-width: 100%; }
         <a class="val" href="https://www.instagram.com/dbwoans/" target="_blank" rel="noopener">@dbwoans</a>
       </div>
     </div>
+
+    <form class="inquiry" id="inquiry" novalidate>
+      <div class="inq-head">
+        <h3>촬영 문의</h3>
+        <p>프로젝트 정보를 남겨주시면 이메일로 답장드리겠습니다.</p>
+      </div>
+      <input type="hidden" name="access_key" value="daeb36f5-2b54-4b2b-9916-85f109eb9ac6">
+      <input type="hidden" name="subject" value="[포트폴리오] 새 촬영 문의">
+      <input type="hidden" name="from_name" value="jaemoonyu.github.io">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="inq-grid">
+        <label class="field"><span class="label">이름 *</span>
+          <input id="inq-name" name="name" type="text" required autocomplete="name"></label>
+        <label class="field"><span class="label">이메일 *</span>
+          <input id="inq-email" name="email" type="email" required autocomplete="email"></label>
+        <label class="field"><span class="label">연락처</span>
+          <input id="inq-phone" name="phone" type="tel" autocomplete="tel" placeholder="선택"></label>
+        <label class="field"><span class="label">프로젝트 종류</span>
+          <select id="inq-type" name="project_type">
+            <option value="단편영화">단편영화</option>
+            <option value="장편영화">장편영화</option>
+            <option value="뮤직비디오">뮤직비디오</option>
+            <option value="광고·브랜드 필름">광고·브랜드 필름</option>
+            <option value="기타">기타</option>
+          </select></label>
+        <label class="field wide"><span class="label">촬영 예정 시기</span>
+          <input id="inq-date" name="shoot_dates" type="text" placeholder="예: 2027년 1월 중순, 3회차"></label>
+        <label class="field wide"><span class="label">문의 내용 *</span>
+          <textarea id="inq-message" name="message" rows="6" required placeholder="작품 소개, 촬영 장소, 예산 범위, 참고 레퍼런스 등을 적어주세요."></textarea></label>
+      </div>
+      <div class="inq-foot">
+        <button type="submit" class="send" id="inq-send">문의 보내기</button>
+        <p class="inq-status" id="inq-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
   </section>
 
   <footer>
@@ -427,6 +485,43 @@ img { max-width: 100%; }
       main.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     if (strip) strip.addEventListener('click', stop, true);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var form = document.getElementById('inquiry');
+  if (!form) return;
+  var btn = document.getElementById('inq-send');
+  var status = document.getElementById('inq-status');
+  function setStatus(text, cls) { status.textContent = text; status.className = 'inq-status' + (cls ? ' ' + cls : ''); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = null;
+    ['inq-name', 'inq-email', 'inq-message'].forEach(function (id) {
+      var el = document.getElementById(id);
+      var ok = el.value.trim() !== '' && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      el.closest('.field').classList.toggle('invalid', !ok);
+      if (!ok && !bad) bad = el;
+    });
+    if (bad) { setStatus('이름, 올바른 이메일, 문의 내용을 입력해 주세요.', 'err'); bad.focus(); return; }
+    btn.disabled = true; btn.textContent = '보내는 중…'; setStatus('');
+    var data = Object.fromEntries(new FormData(form));
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res.success) {
+        form.reset();
+        setStatus('문의가 전송되었습니다. 확인 후 이메일로 답장드리겠습니다.', 'ok');
+      } else {
+        setStatus('전송하지 못했습니다. 잠시 후 다시 시도하거나 0615jm@naver.com으로 메일 주세요.', 'err');
+      }
+    }).catch(function () {
+      setStatus('전송하지 못했습니다. 인터넷 연결을 확인하거나 0615jm@naver.com으로 메일 주세요.', 'err');
+    }).finally(function () { btn.disabled = false; btn.textContent = '문의 보내기'; });
   });
 })();
 </script>
