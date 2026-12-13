@@ -99,6 +99,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
 .protect img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media (max-width:760px){
  .grid{grid-template-columns:minmax(0,1fr);gap:32px}
+ .cap{flex-direction:column;gap:4px}
  .card.feature .thumb{aspect-ratio:16/9}
  .info,.about{grid-template-columns:minmax(0,1fr);gap:28px}
  .stills{grid-template-columns:minmax(0,1fr)}
