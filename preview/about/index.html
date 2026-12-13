@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · 유재문 촬영 포트폴리오</title>
+<meta name="description" content="촬영감독 유재문 소개와 촬영 문의.">
+<meta property="og:title" content="About · 유재문 촬영 포트폴리오">
+<meta property="og:description" content="촬영감독 유재문 소개와 촬영 문의.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaemoonyu.github.io/preview/about/">
+<meta property="og:image" content="https://jaemoonyu.github.io/stills/nadeuri-05.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/preview/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/preview/"><span class="role">Cinematographer</span><span class="who">유재문<small>JAEMOON YU</small></span></a>
+<nav><a href="/preview/">WORK</a><a href="/preview/about/" aria-current="page">ABOUT · CONTACT</a></nav>
+</header>
+<main>
+<section class="about">
+<div>
+<h1>About</h1>
+<ul><li>경희대학교 미디어학과 재학</li><li>경희대학교 영화제작동아리 그림자놀이(2024~)</li></ul>
+<div class="contact-row"><span class="label">Email</span><span class="val" id="email">0615jm@naver.com</span><button class="copy" id="copy-email" type="button">복사</button></div>
+<div class="contact-row"><span class="label">Instagram</span><a class="val" href="https://www.instagram.com/dbwoans/" target="_blank" rel="noopener">@dbwoans</a></div>
+</div>
+<form class="inquiry" id="inquiry" novalidate>
+<div><h2>촬영 문의</h2><p class="lead">프로젝트 정보를 남겨주시면 이메일로 답장드리겠습니다.</p></div>
+<input type="hidden" name="access_key" value="daeb36f5-2b54-4b2b-9916-85f109eb9ac6">
+<input type="hidden" name="subject" value="[포트폴리오] 새 촬영 문의">
+<input type="hidden" name="from_name" value="jaemoonyu.github.io">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="inq-grid">
+<label class="field"><span class="label">이름 *</span><input id="inq-name" name="name" type="text" required autocomplete="name"></label>
+<label class="field"><span class="label">이메일 *</span><input id="inq-email" name="email" type="email" required autocomplete="email"></label>
+<label class="field"><span class="label">연락처</span><input id="inq-phone" name="phone" type="tel" autocomplete="tel" placeholder="선택"></label>
+<label class="field"><span class="label">프로젝트 종류</span><select id="inq-type" name="project_type"><option>단편영화</option><option>장편영화</option><option>뮤직비디오</option><option>광고·브랜드 필름</option><option>기타</option></select></label>
+<label class="field wide"><span class="label">촬영 예정 시기</span><input id="inq-date" name="shoot_dates" type="text" placeholder="예: 2027년 1월 중순, 3회차"></label>
+<label class="field wide"><span class="label">문의 내용 *</span><textarea id="inq-message" name="message" rows="6" required placeholder="작품 소개, 촬영 장소, 예산 범위, 참고 레퍼런스 등을 적어주세요."></textarea></label>
+</div>
+<div class="inq-foot"><button type="submit" class="send" id="inq-send">문의 보내기</button><p class="inq-status" id="inq-status" role="status" aria-live="polite"></p></div>
+</form>
+</section>
+</main>
+<footer><span class="label">© 2026 Jaemoon Yu</span><span class="label"><a href="https://www.instagram.com/dbwoans/" target="_blank" rel="noopener">Instagram</a> · 0615jm@naver.com</span></footer>
+</div>
+<script src="/preview/assets/site.js"></script>
+</body>
+</html>
